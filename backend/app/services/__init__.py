@@ -1,5 +1,5 @@
 """
-业务服务模块
+Operational services module
 """
 
 from .ontology_generator import OntologyGenerator

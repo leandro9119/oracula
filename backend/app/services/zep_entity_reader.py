@@ -1,7 +1,4 @@
-"""
-Zep实体读取与过滤服务
-从Zep图谱中读取节点，筛选出符合预定义实体类型的节点
-"""
+"""Read Zep graph nodes and filter them by entity type."""
 
 from typing import Dict, Any, List, Optional, Set, Callable, TypeVar
 from dataclasses import dataclass, field
@@ -14,21 +11,21 @@ from ..utils.zep import call_zep_read_with_retry, get_zep_client
 
 logger = get_logger('mirofish.zep_entity_reader')
 
-# 用于泛型返回类型
+# For generic return type
 T = TypeVar('T')
 
 
 @dataclass
 class EntityNode:
-    """实体节点数据结构"""
+    """Entity node data structure"""
     uuid: str
     name: str
     labels: List[str]
     summary: str
     attributes: Dict[str, Any]
-    # 相关的边信息
+    # Relevant side information
     related_edges: List[Dict[str, Any]] = field(default_factory=list)
-    # 相关的其他节点信息
+    # Other relevant node information
     related_nodes: List[Dict[str, Any]] = field(default_factory=list)
     
     def to_dict(self) -> Dict[str, Any]:
@@ -43,7 +40,7 @@ class EntityNode:
         }
     
     def get_entity_type(self) -> Optional[str]:
-        """获取实体类型（排除默认的Entity标签）"""
+        """Acquiring entity type (excludes default) Entity Label)"""
         for label in self.labels:
             if label not in ["Entity", "Node"]:
                 return label
@@ -52,7 +49,7 @@ class EntityNode:
 
 @dataclass
 class FilteredEntities:
-    """过滤后的实体集合"""
+    """Filtered Entity Pool"""
     entities: List[EntityNode]
     entity_types: Set[str]
     total_count: int
@@ -69,18 +66,18 @@ class FilteredEntities:
 
 class ZepEntityReader:
     """
-    Zep实体读取与过滤服务
+    Zep Entity Read & Filter Service
     
-    主要功能：
-    1. 从Zep图谱读取所有节点
-    2. 筛选出符合预定义实体类型的节点（Labels不只是Entity的节点）
-    3. 获取每个实体的相关边和关联节点信息
+    Main functions:
+    1. Read all nodes from Zep scale
+    2. Filter Node Matching Predefined Entity Type (Labels is not just an Entity Node)
+    3. Access to information on relevant edges and associated nodes for each entity
     """
     
     def __init__(self, api_key: Optional[str] = None):
         self.api_key = api_key or Config.ZEP_API_KEY
         if not self.api_key:
-            raise ValueError("ZEP_API_KEY 未配置")
+            raise ValueError("ZEP_API_KEY is not configured")
         
         self.client = get_zep_client(self.api_key)
     
@@ -92,16 +89,16 @@ class ZepEntityReader:
         initial_delay: float = 2.0
     ) -> T:
         """
-        带重试机制的Zep API调用
+        Zep API Call with Retries
         
         Args:
-            func: 要执行的函数（无参数的lambda或callable）
-            operation_name: 操作名称，用于日志
-            max_retries: 最大重试次数（默认3次，即最多尝试3次）
-            initial_delay: 初始延迟秒数
+            func: Functions to execute (lambda without arguments orcallable)
+            operation_name: Operation name for log
+            max_retries: Maximum number of retries (default 3, i.e. up to 3 attempts)
+            initial_delay: Number of initial delay seconds
             
         Returns:
-            API调用结果
+            API response
         """
         return call_zep_read_with_retry(
             func,
@@ -112,15 +109,15 @@ class ZepEntityReader:
     
     def get_all_nodes(self, graph_id: str) -> List[Dict[str, Any]]:
         """
-        获取图谱的所有节点（分页获取）
+        Get all nodes of the graph (learn to get)
 
         Args:
-            graph_id: 图谱ID
+            graph_id: Graph ID
 
         Returns:
-            节点列表
+            Node List
         """
-        logger.info(f"获取图谱 {graph_id} 的所有节点...")
+        logger.info(f"Fetching graph {graph_id} nodes...")
 
         nodes = fetch_all_nodes(self.client, graph_id)
 
@@ -134,20 +131,20 @@ class ZepEntityReader:
                 "attributes": node.attributes or {},
             })
 
-        logger.info(f"共获取 {len(nodes_data)} 个节点")
+        logger.info(f"Retrieved {len(nodes_data)} nodes")
         return nodes_data
 
     def get_all_edges(self, graph_id: str) -> List[Dict[str, Any]]:
         """
-        获取图谱的所有边（分页获取）
+        Get all sides of the graph (page break to get)
 
         Args:
-            graph_id: 图谱ID
+            graph_id: Graph ID
 
         Returns:
-            边列表
+            Side List
         """
-        logger.info(f"获取图谱 {graph_id} 的所有边...")
+        logger.info(f"Fetching graph {graph_id} edges...")
 
         edges = fetch_all_edges(self.client, graph_id)
 
@@ -162,7 +159,7 @@ class ZepEntityReader:
                 "attributes": edge.attributes or {},
             })
 
-        logger.info(f"共获取 {len(edges_data)} 条边")
+        logger.info(f"Retrieved {len(edges_data)} edges")
         return edges_data
     
     def get_node_edges(
@@ -172,18 +169,18 @@ class ZepEntityReader:
         graph_id: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
-        获取指定节点的相关边。
+        Get the relevant side of the specified node.
 
-        Zep Cloud 3.25 的 ``graph.node.get_edges`` 实测只返回节点作为
-        source 的边，尽管文档将其描述为“all edges”。需要完整上下文时必须
-        提供 graph_id，以全图分页后同时筛选 incoming 和 outgoing 边。
+        Zep Cloud 3.25 for ``graph.node.get_edges`` Only return node is measured as
+        source , even though the document describes it as "all Edges"
+        Provision graph_id,Filter simultaneously with full page break incoming and outgoing edges.
         
         Args:
-            node_uuid: 节点UUID
-            graph_id: 图谱ID；提供时保证返回双向完整关系
+            node_uuid: nodesUUID
+            graph_id: graph ID used to retrieve both incoming and outgoing edges
             
         Returns:
-            边列表
+            Side List
         """
         try:
             if graph_id:
@@ -194,10 +191,10 @@ class ZepEntityReader:
                     or edge["target_node_uuid"] == node_uuid
                 ]
 
-            # 使用重试机制调用Zep API
+            # Use the retry mechanism to callZep API
             edges = self._call_with_retry(
                 func=lambda: self.client.graph.node.get_edges(node_uuid=node_uuid),
-                operation_name=f"获取节点边(node={node_uuid[:8]}...)"
+                operation_name=f"Fetching node edges(node={node_uuid[:8]}...)"
             )
             
             edges_data = []
@@ -215,7 +212,7 @@ class ZepEntityReader:
         except Exception as e:
             # An empty edge list is valid data. Authentication, permission and
             # transport failures must not be made indistinguishable from it.
-            logger.error(f"获取节点 {node_uuid} 的边失败: {str(e)}")
+            logger.error(f"Fetching node {node_uuid} edges failed: {str(e)}")
             raise
     
     def filter_defined_entities(
@@ -225,47 +222,47 @@ class ZepEntityReader:
         enrich_with_edges: bool = True
     ) -> FilteredEntities:
         """
-        筛选出符合预定义实体类型的节点
+        Filter out nodes that match predefined entity types
         
-        筛选逻辑：
-        - 如果节点的Labels只有一个"Entity"，说明这个实体不符合我们预定义的类型，跳过
-        - 如果节点的Labels包含除"Entity"和"Node"之外的标签，说明符合预定义类型，保留
+        Filter Logic:
+        - If the nodes Labels Only one"Entity",Which means this entity does not fit our predefined type. Skip
+        - If the nodes Labels Include Divide"Entity"and"Node"other than the label, indicating that it meets the predefined type, retains
         
         Args:
-            graph_id: 图谱ID
-            defined_entity_types: 预定义的实体类型列表（可选，如果提供则只保留这些类型）
-            enrich_with_edges: 是否获取每个实体的相关边信息
+            graph_id: Graph ID
+            defined_entity_types: List of predefined types of entities (optional, if provided, only those types are retained)
+            enrich_with_edges: Whether or not to access relevant side information for each entity
             
         Returns:
-            FilteredEntities: 过滤后的实体集合
+            FilteredEntities: Filtered Entity Pool
         """
-        logger.info(f"开始筛选图谱 {graph_id} 的实体...")
+        logger.info(f"Filtering graph {graph_id} entities...")
         
-        # 获取所有节点
+        # Get All Nodes
         all_nodes = self.get_all_nodes(graph_id)
         total_count = len(all_nodes)
         
-        # 获取所有边（用于后续关联查找）
+        # Get All Sides (for subsequent association search)
         all_edges = self.get_all_edges(graph_id) if enrich_with_edges else []
         
-        # 构建节点UUID到节点数据的映射
+        # Build mapping of node UUID to node data
         node_map = {n["uuid"]: n for n in all_nodes}
         
-        # 筛选符合条件的实体
+        # Screening of eligible entities
         filtered_entities = []
         entity_types_found = set()
         
         for node in all_nodes:
             labels = node.get("labels", [])
             
-            # 筛选逻辑：Labels必须包含除"Entity"和"Node"之外的标签
+            # Filter Logic:Labels It must contain the exclusion"Entity"and"Node"Tabs Outside
             custom_labels = [l for l in labels if l not in ["Entity", "Node"]]
             
             if not custom_labels:
-                # 只有默认标签，跳过
+                # Only default tags, skip
                 continue
             
-            # 如果指定了预定义类型，检查是否匹配
+            # Check for match if predefined type specified
             if defined_entity_types:
                 matching_labels = [l for l in custom_labels if l in defined_entity_types]
                 if not matching_labels:
@@ -276,7 +273,7 @@ class ZepEntityReader:
             
             entity_types_found.add(entity_type)
             
-            # 创建实体节点对象
+            # Create entity node object
             entity = EntityNode(
                 uuid=node["uuid"],
                 name=node["name"],
@@ -285,7 +282,7 @@ class ZepEntityReader:
                 attributes=node["attributes"],
             )
             
-            # 获取相关边和节点
+            # Get Related Edges and Nodes
             if enrich_with_edges:
                 related_edges = []
                 related_node_uuids = set()
@@ -310,7 +307,7 @@ class ZepEntityReader:
                 
                 entity.related_edges = related_edges
                 
-                # 获取关联节点的基本信息
+                # Get basic information about associated nodes
                 related_nodes = []
                 for related_uuid in related_node_uuids:
                     if related_uuid in node_map:
@@ -326,8 +323,8 @@ class ZepEntityReader:
             
             filtered_entities.append(entity)
         
-        logger.info(f"筛选完成: 总节点 {total_count}, 符合条件 {len(filtered_entities)}, "
-                   f"实体类型: {entity_types_found}")
+        logger.info(f"Filtering complete: Total nodes {total_count}, Matches {len(filtered_entities)}, "
+                   f"Entity types: {entity_types_found}")
         
         return FilteredEntities(
             entities=filtered_entities,
@@ -342,33 +339,33 @@ class ZepEntityReader:
         entity_uuid: str
     ) -> Optional[EntityNode]:
         """
-        获取单个实体及其完整上下文（边和关联节点，带重试机制）
+        Acquisition of individual entities and their full context (side and associated nodes, with a retry logic)
         
         Args:
-            graph_id: 图谱ID
-            entity_uuid: 实体UUID
+            graph_id: Graph ID
+            entity_uuid: EntityUUID
             
         Returns:
-            EntityNode或None
+            EntityNodeorNone
         """
         try:
-            # 使用重试机制获取节点
+            # Use a retry logic to get nodes
             node = self._call_with_retry(
                 func=lambda: self.client.graph.node.get(uuid_=entity_uuid),
-                operation_name=f"获取节点详情(uuid={entity_uuid[:8]}...)"
+                operation_name=f"Fetching node details(uuid={entity_uuid[:8]}...)"
             )
             
             if not node:
                 return None
             
-            # 获取节点的边
+            # Get the edge of the node
             edges = self.get_node_edges(entity_uuid, graph_id=graph_id)
             
-            # 获取所有节点用于关联查找
+            # Get all nodes for association search
             all_nodes = self.get_all_nodes(graph_id)
             node_map = {n["uuid"]: n for n in all_nodes}
             
-            # 处理相关边和节点
+            # Process relevant edges and nodes
             related_edges = []
             related_node_uuids = set()
             
@@ -390,7 +387,7 @@ class ZepEntityReader:
                     })
                     related_node_uuids.add(edge["source_node_uuid"])
             
-            # 获取关联节点信息
+            # Get Associated Node Information
             related_nodes = []
             for related_uuid in related_node_uuids:
                 if related_uuid in node_map:
@@ -418,7 +415,7 @@ class ZepEntityReader:
             # Only an actual Zep 404 means "entity not found". Propagate 401,
             # 403 and exhausted transport errors so callers cannot prepare a
             # simulation with silently incomplete graph context.
-            logger.error(f"获取实体 {entity_uuid} 失败: {str(e)}")
+            logger.error(f"Fetching entity {entity_uuid} failed: {str(e)}")
             raise
     
     def get_entities_by_type(
@@ -428,15 +425,15 @@ class ZepEntityReader:
         enrich_with_edges: bool = True
     ) -> List[EntityNode]:
         """
-        获取指定类型的所有实体
+        Access to all entities of the designated type
         
         Args:
-            graph_id: 图谱ID
-            entity_type: 实体类型（如 "Student", "PublicFigure" 等）
-            enrich_with_edges: 是否获取相关边信息
+            graph_id: Graph ID
+            entity_type: Type of entity (e.g "Student", "PublicFigure" etc.)
+            enrich_with_edges: Retrieving relevant side information
             
         Returns:
-            实体列表
+            Entity List
         """
         result = self.filter_defined_entities(
             graph_id=graph_id,

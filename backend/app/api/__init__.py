@@ -1,6 +1,4 @@
-"""
-API路由模块
-"""
+"""Flask blueprints for the public API."""
 
 from flask import Blueprint
 

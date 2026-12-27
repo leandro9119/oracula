@@ -1,7 +1,4 @@
-"""
-LLM客户端封装
-统一使用OpenAI格式调用
-"""
+"""Call OpenAI-compatible chat models and validate their responses."""
 
 import json
 import logging
@@ -89,7 +86,7 @@ def _contains_additional_json_container(content: str) -> bool:
 
 
 class LLMClient:
-    """LLM客户端"""
+    """LLM Client"""
     
     def __init__(
         self,
@@ -102,7 +99,7 @@ class LLMClient:
         self.model = model or Config.LLM_MODEL_NAME
         
         if not self.api_key:
-            raise ValueError("LLM_API_KEY 未配置")
+            raise ValueError("LLM_API_KEY is not configured")
         
         self.client = OpenAI(
             api_key=self.api_key,
@@ -136,16 +133,16 @@ class LLMClient:
         response_format: Optional[Dict] = None
     ) -> str:
         """
-        发送聊天请求
+        Send Chat Request
         
         Args:
-            messages: 消息列表
-            temperature: 温度参数
-            max_tokens: 最大token数
-            response_format: 响应格式（如JSON模式）
+            messages: Message List
+            temperature: Temperature parameters
+            max_tokens: Maximum number of tokens
+            response_format: Response format (e.g. JSON mode)
             
         Returns:
-            模型响应文本
+            Model Response Text
         """
         response = self._create_completion(
             messages=messages,
@@ -164,16 +161,16 @@ class LLMClient:
         max_attempts: int = 1,
     ) -> Dict[str, Any]:
         """
-        发送聊天请求并返回JSON
+        Send chat requests and returnJSON
         
         Args:
-            messages: 消息列表
-            temperature: 温度参数
-            max_tokens: 最大token数
-            max_attempts: 内容生成尝试次数（不含一次明确的JSON模式能力降级）
+            messages: Message List
+            temperature: Temperature parameters
+            max_tokens: Maximum number of tokens
+            max_attempts: Number of content generation attempts (without a clear JSON model downgrade)
             
         Returns:
-            解析后的JSON对象
+            Parsed JSON Object
         """
         if max_attempts < 1:
             raise ValueError("max_attempts must be at least 1")
