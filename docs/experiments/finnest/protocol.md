@@ -4,6 +4,8 @@
 
 ## Before generation
 
+The [shared market library](context/README.md) supports a separate market-informed pilot. For that design, substitute one generated file for the synthetic seed throughout the protocol. Record its snapshot and evidence IDs. Keep synthetic and enriched runs in separate comparisons.
+
 1. Select one case and one comparison. Write the decision, working hypothesis and a plausible counterexample in a private worksheet. Record the maximum number of projects and a spend ceiling before starting. Check actual usage after each pilot.
 2. Use a fresh project for each version. Use an ID such as `FIN-02-A-r01` in your notes. Record the app revision, model, optional secondary model, source revision, date and language. Record names only for models, never API keys.
 3. Upload only the case's `seed.md` in **Reality Seed**. Paste the entire chosen lettered file in **Simulation Prompt**. Do not upload the directory, worksheets, prior reports or competing prompts. The seed is a source document, not a deterministic random seed.

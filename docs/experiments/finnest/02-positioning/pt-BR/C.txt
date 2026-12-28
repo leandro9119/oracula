@@ -1,0 +1,13 @@
+Simulation language: pt-BR
+
+Simule uma comunidade brasileira fictícia discutindo o Finnest em um feed de atualizações rápidas e em um fórum por tópicos. Use as pessoas, rotinas e relações do documento. Escreva as publicações, respostas, entrevistas e o relatório em português brasileiro.
+
+Cada visitante vê uma única chamada acima da demonstração descrita no documento, com o botão “Veja como funciona”. Reproduza exatamente a chamada abaixo na publicação inicial, sem apresentar alternativas.
+
+“Tenha um assistente financeiro de IA disponível 24 horas.”
+
+Permita que as pessoas perguntem, comparem alternativas, ignorem o assunto, discordem ou mudem de ideia. Evite atribuir opiniões a grupos demográficos. Não acrescente recursos à demonstração nem invente garantias, transações reais, depoimentos reais ou estatísticas de mercado.
+
+No relatório, avalie o que as pessoas entenderam da chamada e o que esperam que o Finnest faça. Compare as explicações espontâneas com a demonstração. Registre interesse em ver a demonstração, expressões repetidas para amigos e expectativas sobre aprovação, transferências ou economia garantida. Diferencie uma pergunta de uma convicção. Não trate a publicação inicial como reação espontânea.
+
+Separe premissas, publicações simuladas, entrevistas e interpretações. Identifique autor, plataforma e rodada quando disponíveis. Inclua contrapontos, dúvidas e desvios do cenário. Não estime taxas populacionais, receita, adoção real ou efeitos causais. Termine com uma pergunta para uma pesquisa com pessoas reais.

@@ -651,7 +651,7 @@ MediaOutlet for news or Student for student perspectives. Return only JSON:
 }}"""
 
         system_prompt = "You analyze public opinion. Return only JSON and ensure poster_type exactly matches an available entity type."
-        system_prompt = f"{system_prompt}\n\n{get_language_instruction()}\nIMPORTANT: The 'poster_type' field value MUST be in English PascalCase exactly matching the available entity types. Only 'content', 'narrative_direction', 'hot_topics' and 'reasoning' fields should use the specified language."
+        system_prompt = f"{system_prompt}\n\n{get_language_instruction(simulation_requirement)}\nIMPORTANT: The 'poster_type' field value MUST be in English PascalCase exactly matching the available entity types. Only 'content', 'narrative_direction', 'hot_topics' and 'reasoning' fields should use the specified language."
 
         try:
             return self._call_llm_with_retry(prompt, system_prompt)
@@ -796,7 +796,7 @@ active_hours (array of integer hours), response_delay_min and response_delay_max
 and influence_weight (number)."""
 
         system_prompt = "You analyze social media behavior. Return only JSON. Match the activity schedule to the target audience."
-        system_prompt = f"{system_prompt}\n\n{get_language_instruction()}\nIMPORTANT: The 'stance' field value MUST be one of the English strings: 'supportive', 'opposing', 'neutral', 'observer'. All JSON field names and numeric values must remain unchanged. Only natural language text fields should use the specified language."
+        system_prompt = f"{system_prompt}\n\n{get_language_instruction(simulation_requirement)}\nIMPORTANT: The 'stance' field value MUST be one of the English strings: 'supportive', 'opposing', 'neutral', 'observer'. All JSON field names and numeric values must remain unchanged. Only natural language text fields should use the specified language."
 
         try:
             result = self._call_llm_with_retry(prompt, system_prompt)

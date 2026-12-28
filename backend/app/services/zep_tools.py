@@ -10,7 +10,7 @@ from zep_cloud import NotFoundError
 from ..config import Config
 from ..utils.logger import get_logger
 from ..utils.llm_client import LLMClient
-from ..utils.locale import t
+from ..utils.locale import simulation_language, t
 from ..utils.zep_paging import fetch_all_nodes, fetch_all_edges
 from ..utils.zep import (
     call_zep_read_with_retry,
@@ -1322,7 +1322,7 @@ Break this question into {max_queries} specific subquestions: {query}"""
         # Add optimised prefixes, binding Agent response format
         INTERVIEW_PROMPT_PREFIX = (
             "Answer as the interviewee, drawing on your persona, memories and actions. "
-            "Use plain English without tools, JSON or Markdown headings. "
+            f"Use plain {simulation_language(simulation_requirement)} without tools, JSON or Markdown headings. "
             "Answer in order, starting each answer with Question X: where X is its number. "
             "Write at least two substantive sentences per answer and separate answers "
             "with blank lines.\n\n"
@@ -1432,7 +1432,8 @@ Break this question into {max_queries} specific subquestions: {query}"""
         if result.interviews:
             result.summary = self._generate_interview_summary(
                 interviews=result.interviews,
-                interview_requirement=interview_requirement
+                interview_requirement=interview_requirement,
+                simulation_requirement=simulation_requirement
             )
         
         logger.info(t("console.interviewAgentsComplete", count=result.interviewed_count))
@@ -1585,10 +1586,10 @@ Choose up to {max_agents} agents and explain your selection."""
         
         agent_roles = [a.get("profession", "Unknown") for a in selected_agents]
         
-        system_prompt = """Write 3 to 5 concise, open-ended interview questions in English.
+        system_prompt = f"""Write 3 to 5 concise, open-ended interview questions in {simulation_language(simulation_requirement)}.
 Ask directly about facts, opinions and feelings that may vary by role. Use natural
 language and omit background, numbering and prefixes. Keep each question under
-50 characters. Return JSON: {"questions": ["First question?", "Second question?"]}"""
+50 characters. Return JSON: {{"questions": ["First question?", "Second question?"]}}"""
 
         user_prompt = f"""Topic: {interview_requirement}
 Simulation: {simulation_requirement or "Unspecified"}
@@ -1616,7 +1617,8 @@ Roles: {', '.join(agent_roles)}"""
     def _generate_interview_summary(
         self,
         interviews: List[AgentInterview],
-        interview_requirement: str
+        interview_requirement: str,
+        simulation_requirement: str = ""
     ) -> str:
         """Generate interview summaries"""
         
@@ -1628,7 +1630,7 @@ Roles: {', '.join(agent_roles)}"""
         for interview in interviews:
             interview_texts.append(f"[{interview.agent_name} ({interview.agent_role})]\n{interview.response[:500]}")
         
-        system_prompt = """Summarize the interviews in English in under 1000 characters.
+        system_prompt = f"""Summarize the interviews in {simulation_language(simulation_requirement)} in under 1000 characters.
 Present the main views impartially, identify agreement and disagreement and highlight
 important quotations in double quotes. Separate paragraphs with blank lines.
 Use only plain text and optional bold keywords, without headings or dividers."""

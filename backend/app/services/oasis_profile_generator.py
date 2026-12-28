@@ -10,7 +10,7 @@ from datetime import datetime
 from openai import OpenAI
 from ..config import Config
 from ..utils.logger import get_logger
-from ..utils.locale import get_language_instruction, get_locale, set_locale, t
+from ..utils.locale import get_language_instruction, simulation_language, get_locale, set_locale, t
 from ..utils.openai_chat_compat import create_chat_completion, extract_chat_completion_text
 from ..utils.zep import (
     call_zep_read_with_retry,
@@ -238,8 +238,10 @@ class OasisProfileGenerator:
         base_url: Optional[str] = None,
         model_name: Optional[str] = None,
         zep_api_key: Optional[str] = None,
-        graph_id: Optional[str] = None
+        graph_id: Optional[str] = None,
+        simulation_requirement: str = "",
     ):
+        self.simulation_requirement = simulation_requirement
         self.api_key = api_key or Config.LLM_API_KEY
         self.base_url = base_url or Config.LLM_BASE_URL
         self.model_name = model_name or Config.LLM_MODEL_NAME
@@ -708,7 +710,7 @@ class OasisProfileGenerator:
     def _get_system_prompt(self, is_individual: bool) -> str:
         """Get System Intents"""
         base_prompt = "Create detailed, realistic social media personas for public opinion simulations. Follow the source closely. Return valid JSON only, escaping all line breaks in string values."
-        return f"{base_prompt}\n\n{get_language_instruction()}"
+        return f"{base_prompt}\n\n{get_language_instruction(self.simulation_requirement)}"
     
     def _build_individual_persona_prompt(
         self,
@@ -739,7 +741,7 @@ habits, hobbies and distinctive expressions. Include age as an integer and gende
 as "male" or "female".
 Include mbti (a four-letter personality type), country (English name), profession
 and interested_topics (an array of strings). Avoid nulls and embedded line breaks.
-{get_language_instruction()}"""
+{get_language_instruction(self.simulation_requirement)}"""
 
     def _build_group_persona_prompt(
         self,
@@ -770,7 +772,7 @@ represented groups, communication policies, sensitive topics and handling of
 controversy. Set age to 30 and gender to "other". Use profession for the mission.
 Include mbti (a four-letter personality type), country (English name), profession
 and interested_topics (an array of strings). Avoid nulls and embedded line breaks.
-{get_language_instruction()}"""
+{get_language_instruction(self.simulation_requirement)}"""
     
     def _generate_profile_rule_based(
         self,
@@ -971,6 +973,8 @@ and interested_topics (an array of strings). Avoid nulls and embedded line break
                 
                 try:
                     result_idx, profile, error = future.result()
+                    if simulation_language(self.simulation_requirement) == "Brazilian Portuguese":
+                        profile.persona += " Write your posts and replies in Brazilian Portuguese."
                     profiles[result_idx] = profile
                     
                     with lock:

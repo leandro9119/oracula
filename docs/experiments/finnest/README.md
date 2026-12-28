@@ -4,6 +4,8 @@ This kit contains 13 research questions and 52 prompts for Oracula. Start with *
 
 ## First run in two projects
 
+For a market-informed run, use the [Brazil research library](context/README.md) to build a single enriched seed for any case. The steps below describe the synthetic baseline.
+
 1. Open Oracula following the [repository setup guide](../../../README.md#-quick-start). In **Reality Seed**, upload [the positioning seed](02-positioning/seed.md).
 2. Paste [prompt A](02-positioning/A.txt) into **Simulation Prompt**. Start the engine. Check the generated profiles and opening posts, choose **Custom Mode** and set **10 rounds** for the pilot.
 3. Save the report and record evidence in a private copy of the [run record](run-record.md). Ask the two [positioning questions](02-positioning/README.md#what-to-check) after recording spontaneous reactions.

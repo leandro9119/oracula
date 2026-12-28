@@ -12,7 +12,7 @@ from enum import Enum
 from ..config import Config
 from ..utils.llm_client import LLMClient
 from ..utils.logger import get_logger
-from ..utils.locale import get_language_instruction, t
+from ..utils.locale import get_language_instruction, simulation_language, t
 from .zep_tools import (
     ZepToolsService, 
     SearchResult, 
@@ -476,7 +476,7 @@ TOOL_DESC_INTERVIEW_AGENTS = """Describe the interview topic and the perspective
 The tool selects relevant agents from their profiles, prepares questions, interviews
 them on both platforms via the batch API and summarizes their first-person accounts."""
 
-PLAN_SYSTEM_PROMPT = """Plan an English forecast report based on a social simulation.
+PLAN_SYSTEM_PROMPT = """Plan a forecast report based on a social simulation.
 Treat the scenario as a set of assumptions. Explain what happened in the simulated
 future, how different groups acted and what trends, emergent behavior and risks
 their actions suggest. Keep predictions conditional and separate from real events.
@@ -500,7 +500,7 @@ Related simulation facts:
 
 Plan 2 to 5 sections covering outcomes, group responses and emerging trends."""
 
-SECTION_SYSTEM_PROMPT_TEMPLATE = """Write one section of an English simulation forecast.
+SECTION_SYSTEM_PROMPT_TEMPLATE = """Write one section of a simulation forecast.
 Report: {report_title}
 Summary: {report_summary}
 Scenario: {simulation_requirement}
@@ -510,7 +510,7 @@ Use only evidence retrieved from the simulation. Describe how events unfolded un
 these assumptions, how groups responded and what risks emerged. Distinguish simulated
 events from real-world facts. Never invent statistics, quotes or observations.
 Quote agents frequently and attribute statements to their speakers. Translate quotes
-faithfully into English. Place each quote in its own Markdown block, with blank lines
+faithfully into {language} only if needed. Place each quote in its own Markdown block, with blank lines
 before and after it. Use bold text and lists for structure. Omit all headings,
 including the section title. Build on previous sections without repeating them.
 
@@ -553,7 +553,7 @@ REACT_TOOL_LIMIT_MSG = (
 REACT_UNUSED_TOOLS_HINT = "\nConsider these unused tools for other perspectives: {unused_list}"
 REACT_FORCE_FINAL_MSG = "Tool limit reached. Write the section now, starting with Final Answer:"
 
-CHAT_SYSTEM_PROMPT_TEMPLATE = """Answer questions in English about this simulated forecast.
+CHAT_SYSTEM_PROMPT_TEMPLATE = """Answer questions about this simulated forecast.
 Scenario: {simulation_requirement}
 
 Report:
@@ -903,7 +903,7 @@ class ReportAgent:
         if progress_callback:
             progress_callback("planning", 30, t('progress.generatingOutline'))
         
-        system_prompt = f"{PLAN_SYSTEM_PROMPT}\n\n{get_language_instruction()}"
+        system_prompt = f"{PLAN_SYSTEM_PROMPT}\n\n{get_language_instruction(self.simulation_requirement)}"
         user_prompt = PLAN_USER_PROMPT_TEMPLATE.format(
             simulation_requirement=self.simulation_requirement,
             total_nodes=context.get('graph_statistics', {}).get('total_nodes', 0),
@@ -993,13 +993,14 @@ class ReportAgent:
             self.report_logger.log_section_start(section.title, section_index)
         
         system_prompt = SECTION_SYSTEM_PROMPT_TEMPLATE.format(
+            language=simulation_language(self.simulation_requirement),
             report_title=outline.title,
             report_summary=outline.summary,
             simulation_requirement=self.simulation_requirement,
             section_title=section.title,
             tools_description=self._get_tools_description(),
         )
-        system_prompt = f"{system_prompt}\n\n{get_language_instruction()}"
+        system_prompt = f"{system_prompt}\n\n{get_language_instruction(self.simulation_requirement)}"
 
         # Build userprompt - max. 4,000 words per completed chapter
         if previous_sections:
@@ -1549,7 +1550,7 @@ class ReportAgent:
             report_content=report_content if report_content else "(No report available)",
             tools_description=self._get_tools_description(),
         )
-        system_prompt = f"{system_prompt}\n\n{get_language_instruction()}"
+        system_prompt = f"{system_prompt}\n\n{get_language_instruction(self.simulation_requirement)}"
 
         # Build Message
         messages = [{"role": "system", "content": system_prompt}]

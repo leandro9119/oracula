@@ -63,7 +63,15 @@ def t(key: str, **kwargs) -> str:
     return value
 
 
-def get_language_instruction() -> str:
+def simulation_language(requirement: str = "") -> str:
+    """Only an explicit first line opts a project into Brazilian Portuguese."""
+    header = (requirement or "").strip().partition("\n")[0].strip()
+    return "Brazilian Portuguese" if header == "Simulation language: pt-BR" else "English"
+
+
+def get_language_instruction(requirement: str = "") -> str:
+    if simulation_language(requirement) == "Brazilian Portuguese":
+        return "Write natural language text in Brazilian Portuguese. Preserve JSON keys, tool names and identifiers."
     locale = get_locale()
     lang_config = _languages.get(locale, _languages.get('en', {}))
     return lang_config.get('llmInstruction', 'Please respond in English.')

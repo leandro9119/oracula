@@ -327,7 +327,9 @@ class SimulationManager:
                 )
             
             # Import graph_id To Enable Zep Retrieving function, get more context
-            generator = OasisProfileGenerator(graph_id=state.graph_id)
+            generator = OasisProfileGenerator(
+                graph_id=state.graph_id, simulation_requirement=simulation_requirement
+            )
             
             def profile_progress(current, total, msg):
                 if progress_callback:

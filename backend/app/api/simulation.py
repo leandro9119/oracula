@@ -17,7 +17,7 @@ from ..services.simulation_runner import (
 )
 from ..services.zep_graph_memory_updater import ZepGraphMemoryManager
 from ..utils.logger import get_logger
-from ..utils.locale import t, get_locale, set_locale
+from ..utils.locale import t, get_locale, set_locale, simulation_language
 from ..utils.zep_lifecycle import get_graph_readers, graph_lifecycle_lock
 from ..models.project import ProjectManager
 
@@ -47,27 +47,16 @@ def _get_default_platform(simulation_id: str) -> str:
     return "reddit"
 
 
-# Interview prompt Optimise Prefix
-# Add prefix to avoid Agent calling tool and reply directly to text
-INTERVIEW_PROMPT_PREFIX = "Answer the following in plain English using your persona, memories and actions. Do not call tools. "
+def interview_language(simulation_id: str) -> str:
+    config = SimulationManager().get_simulation_config(simulation_id) or {}
+    return simulation_language(config.get("simulation_requirement"))
 
 
-def optimize_interview_prompt(prompt: str) -> str:
-    """
-    Optimizing Interview questions, adding prefixes to avoid Agent calling tool
-    
-    Args:
-        prompt: Original questions
-        
-    Returns:
-        Optimized questions
-    """
-    if not prompt:
+def optimize_interview_prompt(prompt: str, language: str = "English") -> str:
+    prefix = f"Answer the following in plain {language} using your persona, memories and actions. Do not call tools. "
+    if not prompt or prompt.startswith(prefix):
         return prompt
-    # Duplicate prefix
-    if prompt.startswith(INTERVIEW_PROMPT_PREFIX):
-        return prompt
-    return f"{INTERVIEW_PROMPT_PREFIX}{prompt}"
+    return f"{prefix}{prompt}"
 
 
 # ============== Entity Read Interface ==============
@@ -2384,7 +2373,7 @@ def interview_agent():
             }), 400
         
         # Optimize prompt, add prefix to avoid Agent's caller
-        optimized_prompt = optimize_interview_prompt(prompt)
+        optimized_prompt = optimize_interview_prompt(prompt, interview_language(simulation_id))
         
         result = SimulationRunner.interview_agent(
             simulation_id=simulation_id,
@@ -2519,10 +2508,11 @@ def interview_agents_batch():
             }), 400
 
         # Optimize prompt for each interview item, add prefix to avoid Agent calling tool
+        language = interview_language(simulation_id)
         optimized_interviews = []
         for interview in interviews:
             optimized_interview = interview.copy()
-            optimized_interview['prompt'] = optimize_interview_prompt(interview.get('prompt', ''))
+            optimized_interview['prompt'] = optimize_interview_prompt(interview.get('prompt', ''), language)
             optimized_interviews.append(optimized_interview)
 
         result = SimulationRunner.interview_agents_batch(
@@ -2626,7 +2616,7 @@ def interview_all_agents():
             }), 400
 
         # Optimize prompt, add prefix to avoid Agent's caller
-        optimized_prompt = optimize_interview_prompt(prompt)
+        optimized_prompt = optimize_interview_prompt(prompt, interview_language(simulation_id))
 
         result = SimulationRunner.interview_all_agents(
             simulation_id=simulation_id,

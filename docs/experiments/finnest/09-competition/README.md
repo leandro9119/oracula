@@ -4,6 +4,8 @@
 
 **Decision** — What would make Finnest worth keeping if a bank offered a free alternative?
 
+The [market-informed version](../context/README.md) includes four anonymized app alternatives alongside the bank context. Keep the same alternatives across all variants. Banco Horizonte remains fictional. Review the [named comparison](../context/competitors.md) separately.
+
 ## Research plan
 
 **Working hypothesis** — A cross-bank workflow will be a stronger reason to keep Finnest than an AI summary that a bank can replicate.

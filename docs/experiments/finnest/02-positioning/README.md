@@ -4,6 +4,14 @@
 
 **Decision** — Which promise should lead the landing page?
 
+## Brazilian Portuguese pilot · AI assistance vs autonomy
+
+For the market-informed pilot, replace the synthetic seed with [the combined Portuguese input](pt-BR/FIN-02-pt-BR-2026-12-28.md) for both projects. See the [source index and selection rationale](../context/README.md).
+
+Use [the shared scenario](pt-BR/seed.md) with [C](pt-BR/C.txt) and [D](pt-BR/D.txt) in separate projects. Keep the language header on the first line of each prompt. Use 10 rounds per project and inspect the opening posts before comparing reactions.
+
+C makes AI explicit. Check whether visitors expect a conversation or advice the demo does not show. For D, check whether they expect money to move without approval. Compare what each group would tell a friend and what they think requires confirmation. The demo shows neither a chat nor a transfer. Keep this pilot separate from the original comparison below.
+
 ## Research plan
 
 **Working hypothesis** — Organization will make the product easiest to explain. Autonomy will draw curiosity but create more mistaken expectations about who moves money.
