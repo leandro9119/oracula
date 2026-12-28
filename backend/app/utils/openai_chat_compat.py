@@ -2,7 +2,7 @@
 OpenAI Chat Completions compatibility helpers.
 
 This module keeps existing behavior for legacy models/providers while
-gracefully adapting request parameters for GPT-5 family models.
+gracefully adapting request parameters for GPT-5 and Claude Opus 5.6.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ def create_chat_completion(
     Compatibility strategy:
     - For GPT-5 family, avoid sending temperature by default.
     - For token limit, use `max_completion_tokens` on GPT-5, `max_tokens` otherwise.
-    - Preserve the legacy request shape for every non-GPT-5 model/provider.
+    - Omit sampling and unsupported response formats for Claude Opus 5.6.
     - Propagate provider errors unchanged instead of guessing from message text.
     """
     kwargs: Dict[str, Any] = {
@@ -40,12 +40,15 @@ def create_chat_completion(
         "messages": messages,
     }
 
-    if response_format is not None:
+    opus_56 = model == "claude-opus-5-6"
+    if response_format is not None and not (
+        opus_56 and response_format.get("type") in ("json_object", "text")
+    ):
         kwargs["response_format"] = response_format
 
     gpt5_family = is_gpt5_family(model)
 
-    if temperature is not None and not gpt5_family:
+    if temperature is not None and not gpt5_family and not opus_56:
         kwargs["temperature"] = temperature
 
     if max_tokens is not None:

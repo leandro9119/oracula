@@ -121,3 +121,19 @@ def test_extracts_text_from_supported_content_shapes():
 
     assert extract_chat_completion_text(response) == "first second third"
     assert extract_chat_completion_text(SimpleNamespace(choices=[])) == ""
+
+
+def test_opus_56_omits_temperature_and_json_object():
+    recorder = CompletionRecorder()
+    messages = [{"role": "user", "content": "Return a JSON object."}]
+    create_chat_completion(
+        client_for(recorder),
+        model="claude-opus-5-6",
+        messages=messages,
+        temperature=0.7,
+        max_tokens=4096,
+        response_format={"type": "json_object"},
+    )
+    assert recorder.calls == [
+        {"model": "claude-opus-5-6", "messages": messages, "max_tokens": 4096}
+    ]
