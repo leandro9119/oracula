@@ -1,0 +1,12 @@
+Simulate a fictional Brazilian community discussing Finnest. Use the people and relationships in the seed. Preserve their different routines, allow disagreement and do not assign opinions by demographic group. Model both a fast-moving feed and a topic discussion forum.
+
+Julia posts “Finnest brings your bank accounts together, summarizes the month and previews an optional savings rule. You confirm each action.” Include only the additional events specified below. Observe how each community retells it.
+
+Nina publishes a favorable review of the demo and describes the combined overview.
+
+Use only this version. Keep the experience hypothetical. Preserve any supplied Portuguese copy verbatim in the initial post. Allow people to ask questions, discuss alternatives, ignore the topic or change their minds. Do not invent product guarantees, real transactions, real testimonials or market statistics.
+
+Research question for the report: Which launch claims and response plans need revision before wider distribution?
+Trace each claim from speaker to retelling to rebuttal. Record unsupported inferences, the first actor to challenge them, unanswered questions and differences between the fast feed and topic community.
+
+Write the report in English. Separate the scenario assumptions, observed simulated posts, interview answers and interpretations. Cite the speaker, platform and round for each example when available. Include conflicting evidence and unresolved questions. Flag any departure from the assigned scenario. Do not infer population rates, revenue, actual adoption or causal effects. End with one question for a real user study.

@@ -1,0 +1,12 @@
+Simulate a fictional Brazilian community discussing Finnest. Use the people and relationships in the seed. Preserve their different routines, allow disagreement and do not assign opinions by demographic group. Model both a fast-moving feed and a topic discussion forum.
+
+A product researcher shows a subscription screen and asks what the visitor would do next.
+
+The plan costs BRL 29.90 per month.
+
+Use only this version. Keep the experience hypothetical. Preserve any supplied Portuguese copy verbatim in the initial post. Allow people to ask questions, discuss alternatives, ignore the topic or change their minds. Do not invent product guarantees, real transactions, real testimonials or market statistics.
+
+Research question for the report: Which monthly price deserves a checkout test?
+Separate affordability, value, perceived fairness and commitment. Record what the user compares the price with and whether the proposed alternative is free.
+
+Write the report in English. Separate the scenario assumptions, observed simulated posts, interview answers and interpretations. Cite the speaker, platform and round for each example when available. Include conflicting evidence and unresolved questions. Flag any departure from the assigned scenario. Do not infer population rates, revenue, actual adoption or causal effects. End with one question for a real user study.

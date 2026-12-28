@@ -1,0 +1,12 @@
+Simulate a fictional Brazilian community discussing Finnest. Use the people and relationships in the seed. Preserve their different routines, allow disagreement and do not assign opinions by demographic group. Model both a fast-moving feed and a topic discussion forum.
+
+A customer reviews subscriptions before the next renewal after reading the bank's newsletter.
+
+The bank offers a free dashboard, summaries and equivalent approval-based rule previews.
+
+Use only this version. Keep the experience hypothetical. Preserve any supplied Portuguese copy verbatim in the initial post. Allow people to ask questions, discuss alternatives, ignore the topic or change their minds. Do not invent product guarantees, real transactions, real testimonials or market statistics.
+
+Research question for the report: What would make Finnest worth keeping if a bank offered a free alternative?
+Track whether participants keep, combine, switch or postpone. Record the feature they would miss, switching effort, institutional trust and any unsupported claims about either product.
+
+Write the report in English. Separate the scenario assumptions, observed simulated posts, interview answers and interpretations. Cite the speaker, platform and round for each example when available. Include conflicting evidence and unresolved questions. Flag any departure from the assigned scenario. Do not infer population rates, revenue, actual adoption or causal effects. End with one question for a real user study.

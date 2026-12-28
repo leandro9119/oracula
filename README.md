@@ -38,6 +38,10 @@ MiroFish is dedicated to creating a swarm intelligence mirror that maps reality.
 
 From serious predictions to playful simulations, we let every "what if" see its outcome, making it possible to predict anything.
 
+## Finnest experiments
+
+Explore [13 Finnest research cases](docs/experiments/finnest/README.md) with fictional seed documents, 52 scenario prompts and a guide for comparing simulations with user research.
+
 ## 🌐 Live Demo
 
 Welcome to visit our online demo environment and experience a prediction simulation on trending public opinion events we've prepared for you: [mirofish-live-demo](https://666ghj.github.io/mirofish-demo/)

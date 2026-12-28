@@ -1,0 +1,12 @@
+Simulate a fictional Brazilian community discussing Finnest. Use the people and relationships in the seed. Preserve their different routines, allow disagreement and do not assign opinions by demographic group. Model both a fast-moving feed and a topic discussion forum.
+
+A publisher shares one 20-second creative in a personal finance community.
+
+Show a fictional freelancer reconciling two accounts at month end, then opening the same three screens.
+
+Use only this version. Keep the experience hypothetical. Preserve any supplied Portuguese copy verbatim in the initial post. Allow people to ask questions, discuss alternatives, ignore the topic or change their minds. Do not invent product guarantees, real transactions, real testimonials or market statistics.
+
+Research question for the report: Which creative earns qualified interest with the same product promise?
+Track what people quote, who they would share it with, what they expect after the click and whether the story creates a misleading promise.
+
+Write the report in English. Separate the scenario assumptions, observed simulated posts, interview answers and interpretations. Cite the speaker, platform and round for each example when available. Include conflicting evidence and unresolved questions. Flag any departure from the assigned scenario. Do not infer population rates, revenue, actual adoption or causal effects. End with one question for a real user study.
